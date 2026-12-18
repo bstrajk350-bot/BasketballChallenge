@@ -38,6 +38,18 @@ jobs:
         run: |
           unzip BasketballChallenge_GitHubBuild.zip -d source
 
+      - name: Fix Java compatibility
+        run: |
+          cat >> source/BasketballChallengeAndroid/app/build.gradle.kts <<'EOF'
+
+          android {
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+          }
+          EOF
+
       - name: Build APK
         run: |
           cd source/BasketballChallengeAndroid
